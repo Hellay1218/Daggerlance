@@ -1,6 +1,5 @@
 package net.hellay.daggerlance.item;
 
-import net.hellay.daggerlance.Daggerlance;
 import net.hellay.daggerlance.init.DaggerlanceDataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
@@ -13,7 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 
-    // All rights reserved (C) InfinityFarzad
+// All rights reserved (C) InfinityFarzad
 
 
 public class SingleSlotAbilityItem extends Item {
@@ -27,7 +26,7 @@ public class SingleSlotAbilityItem extends Item {
         if (slot.getItem().get(DaggerlanceDataComponents.DAGGERLANCE_RUNE) == null || !slot.allowModification(player)) {
             return false;
         } else {
-            if (!player.getCooldowns().isOnCooldown(stack) && stored.isEmpty() && !cursorStackReference.get().isEmpty() && (Daggerlance.enchancementLoaded ? clickType.equals(ClickAction.SECONDARY) : clickType.equals(ClickAction.PRIMARY)) && shouldITakeAndShoveThisItemInMyItemSlot(cursorStackReference.get())) {
+            if (!player.getCooldowns().isOnCooldown(stack) && stored.isEmpty() && !cursorStackReference.get().isEmpty() && clickType.equals(ClickAction.PRIMARY) && shouldITakeAndShoveThisItemInMyItemSlot(cursorStackReference.get())) {
                 stack.set(DaggerlanceDataComponents.DAGGERLANCE_RUNE, cursorStackReference.get());
                 if (cursorStackReference.get().getCount() > 1) {
                     ItemStack newStack = cursorStackReference.get();

@@ -2,7 +2,6 @@ package net.hellay.daggerlance.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-import net.hellay.daggerlance.Daggerlance;
 import net.hellay.daggerlance.init.DaggerlanceBlocks;
 import net.hellay.daggerlance.init.DaggerlanceItems;
 import net.hellay.daggerlance.init.DaggerlanceTags;

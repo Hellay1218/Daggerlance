@@ -1,6 +1,5 @@
 package net.hellay.daggerlance.mixin;
 
-import net.hellay.daggerlance.Daggerlance;
 import net.hellay.daggerlance.init.DaggerlanceDataComponents;
 import net.hellay.daggerlance.init.DaggerlanceItems;
 import net.hellay.daggerlance.init.DaggerlanceTags;

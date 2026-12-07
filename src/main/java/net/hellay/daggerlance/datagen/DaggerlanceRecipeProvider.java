@@ -41,7 +41,7 @@ public class DaggerlanceRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(DaggerlanceItems.LANCIUM_INGOT), has(DaggerlanceItems.LANCIUM_INGOT))
                         .save(recipeOutput);
 
-                shaped(RecipeCategory.BUILDING_BLOCKS, DaggerlanceBlocks.LANCIUM_BRICKS)
+                shaped(RecipeCategory.BUILDING_BLOCKS, DaggerlanceBlocks.LANCIUM_BRICKS, 4)
                         .pattern("##")
                         .pattern("##")
                         .define('#', DaggerlanceItems.LANCIUM_INGOT)

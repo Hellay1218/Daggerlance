@@ -24,6 +24,6 @@ public class DaggerlanceClient implements ClientModInitializer {
         ParticleProviderRegistry.getInstance().register(DaggerlanceParticles.VANA_SWEEP_PARTICLE_TYPE, DaggerlanceSweepParticle.Factory::new);
         DaggerlanceToolTipEvent.init();
 
-        ClientPlayNetworking.registerGlobalReceiver(ParryS2CPayload.TYPE,(payload,context) -> ParryS2CPayload.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(ParryS2CPayload.TYPE,(_,_) -> ParryS2CPayload.receive());
     }
 }

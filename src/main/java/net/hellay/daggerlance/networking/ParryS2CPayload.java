@@ -1,6 +1,6 @@
 package net.hellay.daggerlance.networking;
 
-import net.akws.chiseled_lib.client.camera.screenflash.ColourFlash;
+import net.akws.chiseled_lib.client.camera.screenflash.ColorFlash;
 import net.akws.chiseled_lib.client.camera.screenflash.Flashes;
 import net.hellay.daggerlance.Daggerlance;
 import net.hellay.daggerlance.config.DaggerlanceConfigMenu;
@@ -20,10 +20,10 @@ public record ParryS2CPayload() implements CustomPacketPayload {
         return TYPE;
     }
 
-    public static void receive(ParryS2CPayload context) {
+    public static void receive() {
         if (DaggerlanceConfigMenu.render_parry_flash) {
             int colour = ARGB.color(55,Integer.parseInt(DaggerlanceConfigMenu.parry_flash_colour.replace('#',' ').strip(),16));
-            Flashes.instance().addFlash(new ColourFlash(2, colour));
+            Flashes.instance().addFlash(new ColorFlash(2, colour));
         }
     }
 }

@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class WitherSkeletonDeathEvent {
     public static void init() {
-        ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((serverLevel, entity, livingEntity, damageSource) -> {
+        ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((serverLevel, entity, livingEntity, _) -> {
             if (livingEntity instanceof WitherSkeleton witherSkeleton && entity instanceof Player player && witherSkeleton.getMainHandItem().getItem() == DaggerlanceItems.DAGGERLANCE) {
                 ItemStack playerMainHandItem = player.getMainHandItem();
                 ItemStack playerOffHandItem = player.getOffhandItem();

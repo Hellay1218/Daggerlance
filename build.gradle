@@ -29,7 +29,13 @@ dependencies {
 	implementation "maven.modrinth:chiseled-lib:${project.chiseled_lib_version}"
 	implementation include ("eu.midnightdust:midnightlib:${project.midnightlib_version}")
 }
-
+loom {
+	runs {
+		client {
+			programArguments.addAll("--uuid=5fc814d8-e485-4977-be1f-e1bb028c1929", "--username=InfinityFarzad")
+		}
+	}
+}
 processResources {
 	def version = project.version
 	inputs.property "version", version
@@ -66,6 +72,7 @@ fabricApi {
 	configureDataGeneration() {
 		client = true
 	}
+
 }
 
 // configure the maven publication

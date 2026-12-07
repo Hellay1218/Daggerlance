@@ -49,7 +49,7 @@ public class DaggerlanceItem extends SingleSlotAbilityItem implements CustomEffe
     public final static String FEEDBACK_RUNE_ID = "feedback";
 
     @Override
-    public ParticleOptions sweepParticles(ItemStack stack) {
+    public ParticleOptions sweepParticles(Player attacker, ItemStack stack) {
         return getSkin(stack).getSweepParticle();
     }
 
@@ -65,8 +65,6 @@ public class DaggerlanceItem extends SingleSlotAbilityItem implements CustomEffe
     public static void setSkin(ItemStack stack, Skin skin) {
         stack.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(List.of(),List.of(),List.of(skin.getSkinName()),List.of()));
     }
-
-
 
     @Override
     public boolean mineBlock(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
@@ -100,7 +98,7 @@ public class DaggerlanceItem extends SingleSlotAbilityItem implements CustomEffe
     public static Tool createToolComponent() {
         HolderGetter<Block> holderGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
         return new Tool(List.of(
-                Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F),
+                Tool.Rule.minesAndDrops(HolderSet.direct(holderGetter.getOrThrow(Blocks.COBWEB.properties().blockId())), 15.0F),
                 Tool.Rule.overrideSpeed(holderGetter.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE),
                 Tool.Rule.overrideSpeed(holderGetter.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5F)
         ), 1.0F, 2, true);
@@ -152,8 +150,8 @@ public class DaggerlanceItem extends SingleSlotAbilityItem implements CustomEffe
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
         ItemStack stack = player.getItemInHand(interactionHand);
-        if (getRune(stack) != "empty" && getRune(stack) != "blank") {
-            if (getRune(stack).equals(FEEDBACK_RUNE_ID) && !player.isShiftKeyDown()) {
+        if (!getRune(stack).equals("empty") && !getRune(stack).equals("blank")) {
+            if (getRune(stack).equals(FEEDBACK_RUNE_ID)) {
                 player.startUsingItem(interactionHand);
                 return InteractionResult.SUCCESS;
             }
@@ -169,7 +167,7 @@ public class DaggerlanceItem extends SingleSlotAbilityItem implements CustomEffe
     @Override
     public boolean releaseUsing(ItemStack itemStack, Level level, LivingEntity livingEntity, int i) {
         if (livingEntity instanceof Player player) {
-            player.getCooldowns().addCooldown(itemStack, 20 * 4);
+            player.getCooldowns().addCooldown(itemStack, 20 * 3 * (i > 15 ? 0 : 1));
         }
         return super.releaseUsing(itemStack, level, livingEntity, i);
     }
@@ -178,10 +176,15 @@ public class DaggerlanceItem extends SingleSlotAbilityItem implements CustomEffe
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int i) {
         super.onUseTick(level, livingEntity, itemStack, i);
         if (level instanceof  ServerLevel serverLevel) {
-            if (livingEntity.getUseItemRemainingTicks() <= 1 && livingEntity.isUsingItem() && getRune(itemStack) == FEEDBACK_RUNE_ID) {
+            if (i < 10 && livingEntity.isUsingItem() && getRune(itemStack).equals(FEEDBACK_RUNE_ID)) {
                 itemStack.releaseUsing(serverLevel,livingEntity,0);
             }
         }
+    }
+
+    @Override
+    public boolean canDestroyBlock(ItemStack itemStack, BlockState state, Level level, BlockPos pos, LivingEntity user) {
+        return !user.hasInfiniteMaterials();
     }
 
     @Override

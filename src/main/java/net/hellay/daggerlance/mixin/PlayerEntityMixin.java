@@ -2,7 +2,6 @@ package net.hellay.daggerlance.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.hellay.daggerlance.config.DaggerlanceConfigMenu;
 import net.hellay.daggerlance.init.DaggerlanceDamageTypes;
@@ -41,24 +40,24 @@ public abstract class PlayerEntityMixin {
     @WrapOperation(method = "actuallyHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;setHealth(F)V"))
     private void daggerlance$modifyDamageCal(Player player, float v, Operation<Void> original,final ServerLevel level, final DamageSource source, float dmg) {
         if (daggerlance$itemCheckForParry(InteractionHand.MAIN_HAND, player, source) || daggerlance$itemCheckForParry(InteractionHand.OFF_HAND, player, source)) {
-            float damageModifer = (float) DaggerlanceConfigMenu.parry_damage_modifer;
-            original.call(player, player.getHealth() - dmg * damageModifer);
+            float damageModifier = (float) DaggerlanceConfigMenu.parry_damage_modifer;
+            original.call(player, player.getHealth() - dmg * damageModifier);
         } else {
             original.call(player,v);
         }
     }
 
     @Inject(method = "actuallyHurt",at =@At("TAIL"))
-    private void daggerlance$triggerParry(ServerLevel serverLevel, DamageSource damageSource, float f, CallbackInfo ci) {
+    private void daggerlance$triggerParry(ServerLevel level, DamageSource source, float dmg, CallbackInfo ci) {
         Player player = (Player) (Object)this;
-        boolean a = daggerlance$itemCheckForParry(InteractionHand.MAIN_HAND,player,damageSource);
-        boolean b = daggerlance$itemCheckForParry(InteractionHand.OFF_HAND,player,damageSource);
+        boolean a = daggerlance$itemCheckForParry(InteractionHand.MAIN_HAND,player, source);
+        boolean b = daggerlance$itemCheckForParry(InteractionHand.OFF_HAND,player, source);
 
         if (a || b) {
             ItemStack stack = a ? player.getItemInHand(InteractionHand.MAIN_HAND) : b ? player.getItemInHand(InteractionHand.OFF_HAND) : ItemStack.EMPTY;
             if (!stack.isEmpty()) {
                 daggerlance$parryTimer = DaggerlanceConfigMenu.parry_timer_length;
-                serverLevel.playSeededSound(null,player,SoundEvents.TRIDENT_THUNDER,SoundSource.PLAYERS,4,1,serverLevel.getSeed());
+                level.playSeededSound(null,player,SoundEvents.TRIDENT_THUNDER,SoundSource.PLAYERS,4,1, level.getSeed());
                 player.getCooldowns().addCooldown(stack,20 * 12);
                 player.stopUsingItem();
                 if (player instanceof ServerPlayer serverPlayer) {
@@ -80,7 +79,7 @@ public abstract class PlayerEntityMixin {
                         entity -> entity != player && entity.isAlive() && !entity.isSpectator() && entity instanceof LivingEntity);
 
                 for (LivingEntity entity : entities) {
-                    entity.hurt(player.damageSources().source(DaggerlanceDamageTypes.PARRY,player), (float) DaggerlanceConfigMenu.parry_damage_per_tick);
+                    entity.hurtServer(server, player.damageSources().source(DaggerlanceDamageTypes.PARRY,player), (float) DaggerlanceConfigMenu.parry_damage_per_tick);
                     server.sendParticles(ParticleTypes.SWEEP_ATTACK,entity.getX(),entity.getY() + 0.5,entity.getZ(),0,0,0,1,1);
                     server.playSeededSound(null,player,SoundEvents.LUNGE_2,SoundSource.PLAYERS,1,1,server.getSeed());
                 }
