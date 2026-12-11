@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomModelData;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class DaggerlanceItemGroups {
@@ -22,12 +23,13 @@ public class DaggerlanceItemGroups {
         CreativeModeTab tab = FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemgroup.daggerlance.daggerlance_group"))
                 .icon(() -> new ItemStack(DaggerlanceItems.LANCIUM_INGOT))
-                .displayItems((displayContext, entries) -> {
-                    for (DaggerlanceItem.Skin skin : DaggerlanceItem.Skin.values()) {
+                .displayItems((_, entries) -> {
+                    Arrays.stream(DaggerlanceItem.Skin.values()).toList().forEach((skin) -> {
                         ItemStack stack = DaggerlanceItems.DAGGERLANCE.getDefaultInstance();
                         stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(skin.getSkinName()), List.of()));
                         entries.accept(stack);
-                    }
+                    });
+
                     entries.accept(DaggerlanceBlocks.LANCIUM_BLOCK);
                     entries.accept(DaggerlanceBlocks.LANCIUM_BRICKS);
                     entries.accept(DaggerlanceBlocks.LANCIUM_BRICK_STAIRS);

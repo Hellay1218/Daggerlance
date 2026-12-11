@@ -34,8 +34,10 @@ import java.util.List;
 @Mixin(Player.class)
 public abstract class PlayerEntityMixin {
 
+
     @Unique
     private int daggerlance$parryTimer = 0;
+
 
     @WrapOperation(method = "actuallyHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;setHealth(F)V"))
     private void daggerlance$modifyDamageCal(Player player, float v, Operation<Void> original,final ServerLevel level, final DamageSource source, float dmg) {
@@ -52,7 +54,6 @@ public abstract class PlayerEntityMixin {
         Player player = (Player) (Object)this;
         boolean a = daggerlance$itemCheckForParry(InteractionHand.MAIN_HAND,player, source);
         boolean b = daggerlance$itemCheckForParry(InteractionHand.OFF_HAND,player, source);
-
         if (a || b) {
             ItemStack stack = a ? player.getItemInHand(InteractionHand.MAIN_HAND) : b ? player.getItemInHand(InteractionHand.OFF_HAND) : ItemStack.EMPTY;
             if (!stack.isEmpty()) {

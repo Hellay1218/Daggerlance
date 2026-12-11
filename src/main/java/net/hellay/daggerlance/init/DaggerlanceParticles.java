@@ -6,17 +6,17 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-public class DaggerlanceParticles {
+public interface DaggerlanceParticles {
 
-    public static SimpleParticleType DAGGERLANCE_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
-    public static SimpleParticleType ROYALTY_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
-    public static SimpleParticleType MOON_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
-    public static SimpleParticleType ROSE_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
-    public static SimpleParticleType ROSE_LEAF_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
-    public static SimpleParticleType JADE_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
-    public static SimpleParticleType VANA_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
+    SimpleParticleType DAGGERLANCE_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
+    SimpleParticleType ROYALTY_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
+    SimpleParticleType MOON_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
+    SimpleParticleType ROSE_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
+    SimpleParticleType ROSE_LEAF_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
+    SimpleParticleType JADE_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
+    SimpleParticleType VANA_SWEEP_PARTICLE_TYPE = FabricParticleTypes.simple();
 
-    public static void init() {
+    static void init() {
         Registry.register(BuiltInRegistries.PARTICLE_TYPE, Daggerlance.id("daggerlance_sweep_particle"), DAGGERLANCE_SWEEP_PARTICLE_TYPE);
         Registry.register(BuiltInRegistries.PARTICLE_TYPE, Daggerlance.id("royalty_sweep_particle"), ROYALTY_SWEEP_PARTICLE_TYPE);
         Registry.register(BuiltInRegistries.PARTICLE_TYPE, Daggerlance.id("moon_sweep_particle"), MOON_SWEEP_PARTICLE_TYPE);

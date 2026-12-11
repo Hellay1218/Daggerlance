@@ -12,19 +12,19 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Function;
 
-public class DaggerlanceBlocks {
+public interface DaggerlanceBlocks {
 
-    public static final Block LANCIUM_BLOCK = register("lancium_block",Block::new,BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK).destroyTime(12), 9);
+    Block LANCIUM_BLOCK = register("lancium_block",Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK).destroyTime(12), 9);
 
-    public static final Block LANCIUM_BRICKS = register("lancium_bricks", Block::new,BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK).destroyTime(12).sound(SoundType.NETHERITE_BLOCK), 4);
+    Block LANCIUM_BRICKS = register("lancium_bricks", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK).destroyTime(12).sound(SoundType.NETHERITE_BLOCK), 4);
 
-    public static final Block LANCIUM_BRICK_STAIRS = register("lancium_brick_stairs", properties -> new StairBlock(LANCIUM_BRICKS.defaultBlockState(), properties),BlockBehaviour.Properties.ofFullCopy(LANCIUM_BRICKS), 6);
+    Block LANCIUM_BRICK_STAIRS = register("lancium_brick_stairs", properties -> new StairBlock(LANCIUM_BRICKS.defaultBlockState(), properties), BlockBehaviour.Properties.ofFullCopy(LANCIUM_BRICKS), 6);
 
-    public static final Block LANCIUM_BRICK_SLAB = register("lancium_brick_slab", SlabBlock::new,BlockBehaviour.Properties.ofFullCopy(LANCIUM_BRICKS), 3);
+    Block LANCIUM_BRICK_SLAB = register("lancium_brick_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(LANCIUM_BRICKS), 3);
 
-    public static final Block LANCIUM_BRICK_WALL = register("lancium_brick_wall", WallBlock::new,BlockBehaviour.Properties.ofFullCopy(LANCIUM_BRICKS).forceSolidOn(), 6);
+    Block LANCIUM_BRICK_WALL = register("lancium_brick_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(LANCIUM_BRICKS).forceSolidOn(), 6);
 
-    public static final Block LANCIUM_PILLAR = register("lancium_pillar",RotatedPillarBlock::new,BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK).destroyTime(12), 6);
+    Block LANCIUM_PILLAR = register("lancium_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK).destroyTime(12), 6);
 
     /* - registry/helper functions - */
 
@@ -47,5 +47,5 @@ public class DaggerlanceBlocks {
         return ResourceKey.create(Registries.ITEM, Daggerlance.id(name));
     }
 
-    public static void init() {}
+    static void init() {}
 }

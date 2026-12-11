@@ -30,6 +30,7 @@ public class DaggerlanceDamageTypeTagProvider extends FabricTagsProvider<DamageT
                 .addOptionalTag(DamageTypeTags.BYPASSES_SHIELD.location())
                 .addOptionalTag(DamageTypeTags.IS_LIGHTNING.location())
         ;
+        getOrCreateRawBuilder(DamageTypeTags.NO_KNOCKBACK).addOptionalElement(DaggerlanceDamageTypes.PARRY.identifier());
 
         getOrCreateRawBuilder(DaggerlanceTags.PARRYABLE).addOptionalTag(DamageTypeTags.IS_PLAYER_ATTACK.location()).addOptionalTag(DamageTypeTags.IS_MACE_SMASH.location()).addOptionalTag(DamageTypeTags.IS_PROJECTILE.location()).addOptionalElement(DamageTypes.MOB_ATTACK.identifier()).addOptionalElement(DamageTypes.SPEAR.identifier());
     }

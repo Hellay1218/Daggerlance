@@ -27,11 +27,12 @@ public class DaggerlanceTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public void extractImage(Font font, int i, int j, int k, int l, GuiGraphicsExtractor guiGraphics) {
-        ClientTooltipComponent.super.extractImage(font, i, j, k, l, guiGraphics);
-        int x = i + k - 20;
-        int y = (j + l )/ 4 * 2;
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, Daggerlance.id("rune_border"),x,y,24,24);
-        guiGraphics.item(stack.getOrDefault(DaggerlanceDataComponents.DAGGERLANCE_RUNE,ItemStack.EMPTY),x + 5,y+4);
+    public void extractImage(Font font, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
+        ClientTooltipComponent.super.extractImage(font, x, y, w, h, graphics);
+        int xl = x + w / 12 * 11 + 2;
+        int yl = y - h / 12;
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Daggerlance.id("rune_border"),18,18, 0, 0, xl - 1, yl - 1, 18, 18);
+        graphics.item(stack.getOrDefault(DaggerlanceDataComponents.DAGGERLANCE_RUNE,ItemStack.EMPTY),xl,yl);
     }
+
 }
