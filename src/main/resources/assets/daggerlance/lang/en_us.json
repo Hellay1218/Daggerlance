@@ -26,29 +26,30 @@
   "tooltip.daggerlance.name.rose": "Rose",
   "tooltip.daggerlance.name.jade": "Jade",
   "tooltip.daggerlance.name.moon": "Moon",
+  "tooltip.daggerlance.name.default": "Lancium",
   "tooltip.daggerlance.rune.blank": "Blank",
   "tooltip.daggerlance.rune.blank.explain": "a Blank Rune, does nothing",
   "tooltip.daggerlance.rune.impact": "Impact",
-  "tooltip.daggerlance.rune.impact.explain": "Interact with an entity using the daggerlance to get knocked away from them",
+  "tooltip.daggerlance.rune.impact.explain": "Interact with an entity using the Daggerlance to push yourself away from them",
   "tooltip.daggerlance.rune.feedback": "Feedback",
   "tooltip.daggerlance.rune.feedback.explain": "Block an attack with the daggerlance to release a barrage of attacks",
 
-  "tooltip.daggerlance.lore.default": "Shift right click on an anvil or\nsmithing table to change skin",
+  "tooltip.daggerlance.lore.default": "Shift right click on an anvil\nor smithing table to change skin",
   "tooltip.daggerlance.lore.vana": "A good example of barrens craftsmanship. Vana is an ore used by barrens \nthat is found in their dimension. After many years they have mastered using vana\nto the point that they can make advance items that nobody can replicate.\nThis is purely designed to permanently harm your opponent, a dead soldier is \nthe proof of how strong their will is, an injured one is the proof of how far\nbarrens will to go to make you suffer before death",
   "tooltip.daggerlance.lore.hidden":"Press [Shift] to show more",
 
   "advancements.task.daggerlance.rune": "create a lancium rune by fusing two items under heat",
-  "advancements.task.daggerlance.backstabbed": "get your first daggerlance",
-  "advancements.task.daggerlance.lancium": "Get your first lancium ingot by burning a daggerlance",
-  "advancements.challenge.daggerlance.kill_wither_skeleton": "kill a wither skeleton with a daggerlance",
+  "advancements.task.daggerlance.backstabbed": "Get your first Daggerlance",
+  "advancements.task.daggerlance.lancium": "Get your first Lancium ingot by burning a Daggerlance",
+  "advancements.challenge.daggerlance.kill_wither_skeleton": "Kill a Wither Skeleton with a Daggerlance",
 
   "daggerlance.midnightconfig.flash_config_title":"Parry Flash Config",
   "daggerlance.midnightconfig.render_parry_flash":"Render Parry Flash",
   "daggerlance.midnightconfig.parry_flash_colour":"Parry Flash Color",
   "daggerlance.midnightconfig.parry_timer_length":"Parry Timer Length",
   "daggerlance.midnightconfig.parry_damage_per_tick":"Parry Damage Per Tick",
-  "daggerlance.midnightconfig.extra_configs":"Extra Configuration Options Are Available In The Server-Side Config",
-  "daggerlance.midnightconfig.category.extra":"Extra",
+  "daggerlance.midnightconfig.server":"Server-side Configurations are only available within the Daggerlance config file",
+  "daggerlance.midnightconfig.category.server":"Server",
   "daggerlance.midnightconfig.category.client":"Client-side"
 
 }

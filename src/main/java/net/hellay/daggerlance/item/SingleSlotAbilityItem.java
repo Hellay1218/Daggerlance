@@ -21,34 +21,33 @@ public class SingleSlotAbilityItem extends Item {
         super(settings.component(DaggerlanceDataComponents.DAGGERLANCE_RUNE, ItemStack.EMPTY));
     }
 
-    public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack otherStack, Slot slot, ClickAction clickType, Player player, SlotAccess cursorStackReference) {
+    // remember to comment your code so you don't come back in December and get flash banged
+    public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack otherStack, Slot slot, ClickAction clickType, Player player, SlotAccess cursorStack) {
         ItemStack stored = stack.getOrDefault(DaggerlanceDataComponents.DAGGERLANCE_RUNE, ItemStack.EMPTY);
         if (slot.getItem().get(DaggerlanceDataComponents.DAGGERLANCE_RUNE) == null || !slot.allowModification(player)) {
             return false;
         } else {
-            if (!player.getCooldowns().isOnCooldown(stack) && stored.isEmpty() && !cursorStackReference.get().isEmpty() && clickType.equals(ClickAction.PRIMARY) && shouldITakeAndShoveThisItemInMyItemSlot(cursorStackReference.get())) {
-                stack.set(DaggerlanceDataComponents.DAGGERLANCE_RUNE, cursorStackReference.get());
-                if (cursorStackReference.get().getCount() > 1) {
-                    ItemStack newStack = cursorStackReference.get();
-                    newStack.shrink(1);
-                    cursorStackReference.set(newStack);
-                }
-                cursorStackReference.set(ItemStack.EMPTY);
+            if (!player.getCooldowns().isOnCooldown(stack)) {
+                if (stored.isEmpty() && !cursorStack.get().isEmpty() && clickType.equals(ClickAction.PRIMARY) && canAcceptItem(cursorStack.get())) { // putting items into the stored item slot :
+                    stack.set(DaggerlanceDataComponents.DAGGERLANCE_RUNE, cursorStack.get().copyWithCount(1));
+                    ItemStack newStack = cursorStack.get();
+                    cursorStack.set(newStack.copyWithCount(newStack.count() - 1));
 
-                onContentChanged(player);
-                playSlotEmptySound(player,stack);
-                player.getCooldowns().addCooldown(stack, 10);
-                return true;
-            } else if (!player.getCooldowns().isOnCooldown(stack) && !stored.isEmpty() && cursorStackReference.get().isEmpty() && clickType == ClickAction.SECONDARY) {
-                cursorStackReference.set(stored);
-                stack.set(DaggerlanceDataComponents.DAGGERLANCE_RUNE, ItemStack.EMPTY);
-                onContentChanged(player);
-                playSlotingSound(player,stack);
-                player.getCooldowns().addCooldown(stack, 10);
-                return true;
-            } else {
-                return false;
+
+                    onContentChanged(player);
+                    playSlotEmptySound(player,stack);
+                    player.getCooldowns().addCooldown(stack, 10);
+                    return true;
+                } else if (!stored.isEmpty() && cursorStack.get().isEmpty() && clickType == ClickAction.SECONDARY) { // taking items out of the stored item slot
+                    cursorStack.set(stored);
+                    stack.set(DaggerlanceDataComponents.DAGGERLANCE_RUNE, ItemStack.EMPTY);
+                    onContentChanged(player);
+                    playSlotingSound(player,stack);
+                    player.getCooldowns().addCooldown(stack, 10);
+                    return true;
+                }
             }
+            return false;
         }
     }
 
@@ -98,7 +97,7 @@ public class SingleSlotAbilityItem extends Item {
         return getRune(stack).equals(rune);
     }
 
-    public boolean shouldITakeAndShoveThisItemInMyItemSlot(ItemStack stack) {
+    public boolean canAcceptItem(ItemStack stack) {
         return stack.has(DaggerlanceDataComponents.DAGGERLANCE_RUNE_DATA);
     }
 }

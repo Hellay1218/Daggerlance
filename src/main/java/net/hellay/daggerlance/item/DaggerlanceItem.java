@@ -193,7 +193,7 @@ public class DaggerlanceItem extends SingleSlotAbilityItem implements CustomEffe
     }
 
     public enum Skin {
-        DEFAULT(-1, null, "tooltip.daggerlance.lore.default", DaggerlanceParticles.DAGGERLANCE_SWEEP_PARTICLE_TYPE),
+        DEFAULT(0xa175ca, "tooltip.daggerlance.name.default", "tooltip.daggerlance.lore.default", DaggerlanceParticles.DAGGERLANCE_SWEEP_PARTICLE_TYPE),
         GOLD(16100912, "tooltip.daggerlance.name.gold", null, DaggerlanceParticles.ROYALTY_SWEEP_PARTICLE_TYPE),
         MOON(13883641, "tooltip.daggerlance.name.moon", null, DaggerlanceParticles.MOON_SWEEP_PARTICLE_TYPE),
         ROSE(16732311, "tooltip.daggerlance.name.rose", null, DaggerlanceParticles.ROSE_SWEEP_PARTICLE_TYPE),

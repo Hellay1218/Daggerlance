@@ -18,18 +18,20 @@ import net.minecraft.network.chat.Style;
 public class DaggerlanceToolTipEvent {
 
     public static void init() {
-        ItemTooltipCallback.EVENT.register((itemStack, tooltipContext, tooltipType, tooltip) -> {
+        ItemTooltipCallback.EVENT.register((itemStack, _, _, tooltip) -> {
             Minecraft client = Minecraft.getInstance();
+
             if (itemStack.is(DaggerlanceItems.DAGGERLANCE)) {
                 String model = itemStack.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, DaggerlanceItem.DEFAULT_MODEL_DATA).getString(0);
                 DaggerlanceItem.Skin skin = DaggerlanceItem.Skin.skinFromString(model);
-                if (skin.lore != null) {
-                    if (client.hasShiftDown() || skin.lore.equals("tooltip.daggerlance.lore.default")) {
-                        MutableComponent translatable = Component.translatable(skin.lore);
-                        String[] var8 = translatable.getString().split("\n");
 
-                        for (int i = 1; i < var8.length + 1; i++) {
-                            tooltip.add(1, Component.literal(var8[var8.length - i]).setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY)));
+                if (skin.lore != null) {
+                    if (client.hasShiftDown()) {
+                        MutableComponent skinLore = Component.translatable(skin.lore);
+                        String[] lines = skinLore.getString().split("\n");
+
+                        for (int i = 1; i < lines.length + 1; i++) {
+                            tooltip.add(1, Component.literal(lines[lines.length - i]).setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY)));
                         }
                     } else {
                         tooltip.add(1, Component.literal(Component.translatable("tooltip.daggerlance.lore.hidden").getString()).setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY)));

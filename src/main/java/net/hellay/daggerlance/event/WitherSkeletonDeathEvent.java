@@ -14,7 +14,7 @@ public class WitherSkeletonDeathEvent {
             if (livingEntity instanceof WitherSkeleton witherSkeleton && entity instanceof Player player && witherSkeleton.getMainHandItem().getItem() == DaggerlanceItems.DAGGERLANCE) {
                 ItemStack playerMainHandItem = player.getMainHandItem();
                 ItemStack playerOffHandItem = player.getOffhandItem();
-                if ((!serverLevel.isClientSide() && serverLevel.getGameRules().get(Daggerlance.SHOULD_REQUIRE_SPECIFIC_WEAPON_TO_DROP_DAGGERLANCE)) && (playerMainHandItem.is(DaggerlanceTags.DAGGERLANCE_DROPPING_WEAPON) || playerOffHandItem.is(DaggerlanceTags.DAGGERLANCE_DROPPING_WEAPON))) {
+                if (!serverLevel.isClientSide() && serverLevel.getGameRules().get(Daggerlance.SHOULD_REQUIRE_SPECIFIC_WEAPON_TO_DROP_DAGGERLANCE) && (playerMainHandItem.is(DaggerlanceTags.DAGGERLANCE_DROPPING_WEAPON) || playerOffHandItem.is(DaggerlanceTags.DAGGERLANCE_DROPPING_WEAPON))) {
                     witherSkeleton.spawnAtLocation(serverLevel,witherSkeleton.getMainHandItem());
 
                 } else if ((!serverLevel.isClientSide() && !serverLevel.getGameRules().get(Daggerlance.SHOULD_REQUIRE_SPECIFIC_WEAPON_TO_DROP_DAGGERLANCE))) {

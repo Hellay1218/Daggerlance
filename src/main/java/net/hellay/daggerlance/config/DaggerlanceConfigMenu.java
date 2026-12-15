@@ -14,28 +14,31 @@ public class DaggerlanceConfigMenu extends MidnightConfig {
     @Client @Entry(category = "client", isColor = true)
     public static String parry_flash_colour = "#FFFFFF";
 
-    @Comment(centered = true, category = "extra") public static String extra_configs;
+    @Comment(centered = true, category = "server") public static String server;
 
     @Server @Entry
-    public static double parry_damage_per_tick = 0.35;
+    public static double parry_damage_per_tick = 0.5;
+
+    @Server @Entry
+    public static double daggerlance_spawn_chance = 0.1;
 
     @Server @Entry
     public static int parry_timer_length = 15;
 
     @Server @Entry
-    public static double parry_damage_modifer = 0.25;
+    public static double parry_damage_modifier = 0.25;
 
     @Server @Entry
     public static ParryableSteps parryable = ParryableSteps.WHITELIST;
 
     public enum ParryableSteps implements StringRepresentable {
-        ALL(0, "daggerlance.parry.all"),
-        BLACKLIST(1, "daggerlance.parry.blacklist"),
-        WHITELIST(2, "daggerlance.parry.whitelist");
+        ALL("daggerlance.parry.all"),
+        BLACKLIST("daggerlance.parry.blacklist"),
+        WHITELIST("daggerlance.parry.whitelist");
 
         private final String translationKey;
 
-        ParryableSteps(int id, String translationKey) {
+        ParryableSteps(String translationKey) {
             this.translationKey = translationKey;
         }
 

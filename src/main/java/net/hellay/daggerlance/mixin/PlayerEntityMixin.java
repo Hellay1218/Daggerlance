@@ -42,7 +42,7 @@ public abstract class PlayerEntityMixin {
     @WrapOperation(method = "actuallyHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;setHealth(F)V"))
     private void daggerlance$modifyDamageCal(Player player, float v, Operation<Void> original,final ServerLevel level, final DamageSource source, float dmg) {
         if (daggerlance$itemCheckForParry(InteractionHand.MAIN_HAND, player, source) || daggerlance$itemCheckForParry(InteractionHand.OFF_HAND, player, source)) {
-            float damageModifier = (float) DaggerlanceConfigMenu.parry_damage_modifer;
+            float damageModifier = (float) DaggerlanceConfigMenu.parry_damage_modifier;
             original.call(player, player.getHealth() - dmg * damageModifier);
         } else {
             original.call(player,v);

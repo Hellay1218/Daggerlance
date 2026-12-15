@@ -29,8 +29,8 @@ public class DaggerlanceTooltipComponent implements ClientTooltipComponent {
     @Override
     public void extractImage(Font font, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
         ClientTooltipComponent.super.extractImage(font, x, y, w, h, graphics);
-        int xl = x + w / 12 * 11 + 2;
-        int yl = y - h / 12;
+        int xl = x + w - 18;
+        int yl = y - 11;
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Daggerlance.id("rune_border"),18,18, 0, 0, xl - 1, yl - 1, 18, 18);
         graphics.item(stack.getOrDefault(DaggerlanceDataComponents.DAGGERLANCE_RUNE,ItemStack.EMPTY),xl,yl);
     }

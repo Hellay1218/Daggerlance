@@ -1,5 +1,6 @@
 package net.hellay.daggerlance.mixin;
 
+import net.hellay.daggerlance.config.DaggerlanceConfigMenu;
 import net.hellay.daggerlance.init.DaggerlanceItems;
 import net.hellay.daggerlance.item.DaggerlanceItem;
 import net.minecraft.util.RandomSource;
@@ -27,10 +28,10 @@ public abstract class WitherSkeletonEntityMixin extends AbstractSkeleton {
             method = {"populateDefaultEquipmentSlots"},
             at = {@At("TAIL")}
     )
-    protected void equipDaggerLanceOnWitherSkeleton(RandomSource randomSource, DifficultyInstance difficultyInstance, CallbackInfo ci) {
-        if (random.nextFloat() > 0.9F) {
+    protected void equipDaggerLanceOnWitherSkeleton(RandomSource random, DifficultyInstance difficulty, CallbackInfo ci) {
+        if (this.random.nextFloat() > 1 - DaggerlanceConfigMenu.daggerlance_spawn_chance) {
             ItemStack stack = new ItemStack(DaggerlanceItems.DAGGERLANCE);
-            DaggerlanceItem.setSkin(stack,DaggerlanceItem.Skin.values()[random.nextInt(DaggerlanceItem.Skin.values().length)]);
+            DaggerlanceItem.setSkin(stack,DaggerlanceItem.Skin.values()[this.random.nextInt(DaggerlanceItem.Skin.values().length)]);
             this.setItemSlot(EquipmentSlot.MAINHAND, stack);
             this.setDropChance(EquipmentSlot.MAINHAND, 0);
         }
